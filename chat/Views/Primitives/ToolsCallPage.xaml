@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.ChatDemos.WinUI.Views.ToolsCallPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.ChatDemos.WinUI"
+    xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat"
+    Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Syncfusion.Chat.WinUI/Themes/ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="HintStyle" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer>
+        <StackPanel IsTabStop="True">
+            <common:DemoLayout
+                HeaderText="ToolsCallView shows tool calls on its own, without a chat: a Worked group with one row per call (name, state, run time, arguments and result) and an approval card for a call that waits for an answer. The control does not run tools. The host runs a call when it is approved and then sets its status and result."
+                XamlSource="{common:ConditionalXAML Individual=Syncfusion.ChatDemos.WinUI/Assets/Chat/primitives_toolscall_xaml.txt,
+                           Common=Chat/Assets/Chat/primitives_toolscall_xaml.txt}">
+                <common:DemoLayout.Example>
+                    <Grid ColumnSpacing="24" MaxWidth="1100" Height="560" Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="260"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ScrollViewer>
+                            <syncfusion:ToolsCallView x:Name="toolsView"
+                                                      ToolCalls="{x:Bind ToolCalls}"
+                                                      AllowToolArgumentEditing="True"
+                                                      ToolApprovalResolved="ToolsView_ToolApprovalResolved"/>
+                        </ScrollViewer>
+
+                        <StackPanel Grid.Column="1" Spacing="10">
+                            <TextBlock Text="Run a call" Style="{ThemeResource BodyStrongTextBlockStyle}"/>
+                            <Button Content="Read-only tool" HorizontalAlignment="Stretch" Click="ReadOnly_Click"/>
+                            <TextBlock Text="Runs at once and returns a result." Style="{StaticResource HintStyle}"/>
+                            <Button Content="Tool that needs approval" HorizontalAlignment="Stretch" Click="Write_Click"/>
+                            <TextBlock Text="Waits for Accept or Reject on the card before it runs." Style="{StaticResource HintStyle}"/>
+                            <Button Content="Clear calls" HorizontalAlignment="Stretch" Click="Clear_Click"/>
+                            <TextBlock x:Name="statusText" Text="Select a button to add a tool call." Style="{StaticResource HintStyle}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </common:DemoLayout.Example>
+            </common:DemoLayout>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

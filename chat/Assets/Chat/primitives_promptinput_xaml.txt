@@ -1,0 +1,10 @@
+﻿<!-- PromptInputView: a composer with send and stop, attachments, and voice mode.
+     It works on its own. It does not need SfAIAssistView. -->
+<syncfusion:PromptInputView PlaceholderText="Ask anything"
+                            IsBusy="{Binding PromptBusy}"
+                            ShowAttachButton="True"
+                            ShowVoiceModeButton="True"
+                            PromptSubmitted="PromptInput_PromptSubmitted"
+                            StopRequested="PromptInput_StopRequested"
+                            AttachRequested="PromptInput_AttachRequested"
+                            VoiceModeRequested="PromptInput_VoiceModeRequested"/>

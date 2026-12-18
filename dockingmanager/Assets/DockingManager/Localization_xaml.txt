@@ -1,0 +1,46 @@
+﻿ <syncfusion:SfDockingManager Height="560"
+x:Name="dockingManager"
+Grid.Row="1"
+Margin="4">
+                <syncfusion:DockPane
+   x:Name="toolBox"
+   Header="Werkzeugkasten"
+   DockDirection="Left"
+   />
+
+                <syncfusion:DockPane
+   x:Name="bottomWindow"
+   Header="Ausgabe"
+   DockDirection="Bottom"
+   DockState="Tabbed"
+   />
+
+
+                <syncfusion:DockPane
+   x:Name="tabbedWindow"
+   Header="Fehlerliste"
+   DockDirection="Right"
+    TargetNameInTabbedState="bottomWindow" DockState="Tabbed"/>
+
+                <syncfusion:DockPane
+   x:Name="solutionExplorer"
+   Header="Projektmappen-Explorer"
+   DockDirection="Right"
+   />
+
+                <syncfusion:DockPane
+   x:Name="Debug"
+   Header="Debuggen"
+   DockState="Document"
+  />
+                <syncfusion:DockPane
+ x:Name="Erweiterungen"
+ Header="Erweiterungen"
+ DockState="Document"
+/>
+                <syncfusion:DockPane
+ x:Name="Edit"
+ Header="Bearbeiten"
+ DockState="Document"
+/>
+            </syncfusion:SfDockingManager>

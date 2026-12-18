@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.ChatDemos.WinUI.Views.GenerativeUIPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.ChatDemos.WinUI"
+    xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat"
+    Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Syncfusion.Chat.WinUI/Themes/ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Page.DataContext>
+        <local:PrimitivesViewModel/>
+    </Page.DataContext>
+
+    <ScrollViewer>
+        <StackPanel IsTabStop="True">
+            <common:DemoLayout
+                HeaderText="GenerativeUI draws a form or card from a JSON payload that a model produced. Here it draws a login form. It never runs an action: the app decides what Sign in does."
+                XamlSource="{common:ConditionalXAML Individual=Syncfusion.ChatDemos.WinUI/Assets/Chat/primitives_generativeui_xaml.txt,
+                           Common=Chat/Assets/Chat/primitives_generativeui_xaml.txt}">
+                <common:DemoLayout.Example>
+                    <Grid MaxWidth="1100" Height="480" Background="Transparent">
+                        <StackPanel Width="420" Spacing="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <syncfusion:GenerativeUI x:Name="generated" Title="Login" Action="Generated_Action"/>
+                            <TextBlock x:Name="result" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" MinHeight="32" IsTextSelectionEnabled="True"/>
+                        </StackPanel>
+                    </Grid>
+                </common:DemoLayout.Example>
+            </common:DemoLayout>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

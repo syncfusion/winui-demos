@@ -1,0 +1,2 @@
+<!-- AgentTrace: a timeline of one run. Open() works once ShowAgentTrace is true and the control is loaded. -->
+<syncfusion:AgentTrace Trace="{Binding Trace}" ShowAgentTrace="True" ShowSlowestSpanMarker="True"/>

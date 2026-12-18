@@ -1,0 +1,12 @@
+<syncfusion:SfAIAssistView x:Name="chat"
+                           Height="650"
+                           IsComposerBottom="False"
+                           CurrentUser="{Binding CurrentUser}"
+                           Messages="{Binding Chats}"
+                           OfflineSendBehavior="Queue"
+                           ReconnectBehavior="Confirm"
+                           MaxPromptLength="300"
+                           ShowServerErrorMessages="False"
+                           PromptRequest="Chat_PromptRequest"
+                           ErrorOccurred="Chat_ErrorOccurred"
+                           ErrorActionRequested="Chat_ErrorActionRequested" />

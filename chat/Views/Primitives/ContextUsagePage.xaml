@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.ChatDemos.WinUI.Views.ContextUsagePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.ChatDemos.WinUI"
+    xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat"
+    Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Syncfusion.Chat.WinUI/Themes/ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Page.DataContext>
+        <local:PrimitivesViewModel/>
+    </Page.DataContext>
+
+    <ScrollViewer>
+        <StackPanel IsTabStop="True">
+            <common:DemoLayout
+                HeaderText="ContextUsageIndicator is a ring that shows how much of the context window is used. It turns to a warning at 80% and critical at 95%. Select it to open the details. It reads a ContextUsage object, so it follows every change to the token counts."
+                XamlSource="{common:ConditionalXAML Individual=Syncfusion.ChatDemos.WinUI/Assets/Chat/primitives_contextusage_xaml.txt,
+                           Common=Chat/Assets/Chat/primitives_contextusage_xaml.txt}">
+                <common:DemoLayout.Example>
+                    <StackPanel MaxWidth="1100" Height="300" Background="Transparent">
+                        <StackPanel Margin="0,100,0,0" Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <syncfusion:ContextUsageIndicator Usage="{Binding IndicatorUsage}" WarningThreshold="80" CriticalThreshold="95"/>
+                            <Slider Margin="40,0,0,0" Width="320" Minimum="0" Maximum="100" Value="30" Header="Context window used (%)" ValueChanged="UsageSlider_ValueChanged"/>
+                        </StackPanel>
+                    </StackPanel>
+                </common:DemoLayout.Example>
+            </common:DemoLayout>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

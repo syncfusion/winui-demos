@@ -1,0 +1,265 @@
+<Project>
+ <ItemGroup>
+    <Compile Include="..\Chat\SamplesConfiguration.cs">
+		<Link>Chat\SamplesConfiguration.cs</Link>
+	</Compile>
+	 <Compile Include="..\Chat\Shared\SampleChatBase.cs">
+		 <Link>Chat\Shared\SampleChatBase.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\Shared\SampleLogEntry.cs">
+		 <Link>Chat\Shared\SampleLogEntry.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\Shared\ScriptedResponder.cs">
+		 <Link>Chat\Shared\ScriptedResponder.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\Shared\SimulatedSpeech.cs">
+		 <Link>Chat\Shared\SimulatedSpeech.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\OverviewViewModel.cs">
+		 <Link>Chat\ViewModel\OverviewViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\AIAssistViewModel.cs">
+		 <Link>Chat\ViewModel\AIAssistViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\ComposeViewModel.cs">
+		 <Link>Chat\ViewModel\ComposeViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\ConversationHistoryViewModel.cs">
+		 <Link>Chat\ViewModel\ConversationHistoryViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\ToolsCallViewModel.cs">
+		 <Link>Chat\ViewModel\ToolsCallViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\AgentActivityViewModel.cs">
+		 <Link>Chat\ViewModel\AgentActivityViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\SkillsConnectorsViewModel.cs">
+		 <Link>Chat\ViewModel\SkillsConnectorsViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\ErrorShowcaseViewModel.cs">
+		 <Link>Chat\ViewModel\ErrorShowcaseViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\MathDiagramsViewModel.cs">
+		 <Link>Chat\ViewModel\MathDiagramsViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\ReasoningViewModel.cs">
+		 <Link>Chat\ViewModel\ReasoningViewModel.cs</Link>
+	 </Compile>
+	 <Compile Include="..\Chat\Views\ReasoningView.xaml.cs">
+		 <Link>Chat\Views\ReasoningView.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\ReasoningView.xaml</DependentUpon>
+	 </Compile>
+	 <Compile Include="..\Chat\Views\Overview.xaml.cs">
+		 <Link>Chat\Views\Overview.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\Overview.xaml</DependentUpon>
+	 </Compile>
+	 <Compile Include="..\Chat\Views\AssistView.xaml.cs">
+		 <Link>Chat\Views\AssistView.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\AssistView.xaml</DependentUpon>
+	 </Compile>
+	 <Compile Include="..\Chat\Views\ComposeView.xaml.cs">
+		 <Link>Chat\Views\ComposeView.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\ComposeView.xaml</DependentUpon>
+	 </Compile>
+     <Compile Include="..\Chat\Views\ConversationHistory.xaml.cs">
+		 <Link>Chat\Views\ConversationHistory.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\ConversationHistory.xaml</DependentUpon>
+	 </Compile>
+	 <Compile Include="..\Chat\ViewModel\GenerativeUIViewModel.cs">
+			<Link>Chat\ViewModel\GenerativeUIViewModel.cs</Link>
+	</Compile>
+	<Compile Include="..\Chat\Views\GenerativeUI.xaml.cs">
+			<Link>Chat\Views\GenerativeUI.xaml.cs</Link>
+			<DependentUpon>..\Chat\Views\GenerativeUI.xaml</DependentUpon>
+	</Compile>
+	 <Compile Include="..\Chat\Views\ToolsCallView.xaml.cs">
+		 <Link>Chat\Views\ToolsCallView.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\ToolsCallView.xaml</DependentUpon>
+	 </Compile>
+	 <Compile Include="..\Chat\Views\AgentActivityView.xaml.cs">
+		 <Link>Chat\Views\AgentActivityView.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\AgentActivityView.xaml</DependentUpon>
+	 </Compile>
+	 <Compile Include="..\Chat\Views\SkillsConnectorsView.xaml.cs">
+		 <Link>Chat\Views\SkillsConnectorsView.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\SkillsConnectorsView.xaml</DependentUpon>
+	 </Compile>
+	 <Compile Include="..\Chat\Views\ErrorShowcase.xaml.cs">
+		 <Link>Chat\Views\ErrorShowcase.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\ErrorShowcase.xaml</DependentUpon>
+	 </Compile>
+	 <Compile Include="..\Chat\Views\MathDiagramsView.xaml.cs">
+		 <Link>Chat\Views\MathDiagramsView.xaml.cs</Link>
+		 <DependentUpon>..\Chat\Views\MathDiagramsView.xaml</DependentUpon>
+	 </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+	  <Page Include="..\Chat\Views\Overview.xaml">
+		  <Link>Chat\Views\Overview.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="..\Chat\Views\AssistView.xaml">
+		  <Link>Chat\Views\AssistView.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="..\Chat\Views\ComposeView.xaml">
+		  <Link>Chat\Views\ComposeView.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+      <Page Include="..\Chat\Views\ConversationHistory.xaml">
+		  <Link>Chat\Views\ConversationHistory.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="..\Chat\Views\GenerativeUI.xaml">
+            <Link>Chat\Views\GenerativeUI.xaml</Link>
+            <SubType>Designer</SubType>
+            <Generator>MSBuild:Compile</Generator>
+    </Page>
+	  <Page Include="..\Chat\Views\ToolsCallView.xaml">
+		  <Link>Chat\Views\ToolsCallView.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="..\Chat\Views\AgentActivityView.xaml">
+		  <Link>Chat\Views\AgentActivityView.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="..\Chat\Views\SkillsConnectorsView.xaml">
+		  <Link>Chat\Views\SkillsConnectorsView.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="..\Chat\Views\ErrorShowcase.xaml">
+		  <Link>Chat\Views\ErrorShowcase.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="..\Chat\Views\ReasoningView.xaml">
+		  <Link>Chat\Views\ReasoningView.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="..\Chat\Views\MathDiagramsView.xaml">
+		  <Link>Chat\Views\MathDiagramsView.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+  </ItemGroup>
+
+  <ItemGroup>
+	  <EmbeddedResource Include="..\Chat\Assets\Chat\Feed_Image.png">
+		  <Link>Chat\Assets\Chat\Feed_Image.png</Link>
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </EmbeddedResource>
+	  <Content Include="..\Chat\Assets\Chat\overview_xaml.txt">
+	   <Link>Chat\Assets\Chat\overview_xaml.txt</Link>
+	</Content>
+	  <Content Include="..\Chat\Assets\Chat\aiassistview_xaml.txt">
+		  <Link>Chat\Assets\Chat\aiassistview_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\conversationhistory_xaml.txt">
+		  <Link>Chat\Assets\Chat\conversationhistory_xaml.txt</Link>
+	  </Content>
+      <Content Include="..\Chat\Assets\Chat\composeview_xaml.txt">
+		  <Link>Chat\Assets\Chat\composeview_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\generativeui_xaml.txt">
+            <Link>Chat\Assets\Chat\generativeui_xaml.txt</Link>
+    </Content>
+	  <Content Include="..\Chat\Assets\Chat\errorshowcase_xaml.txt">
+		  <Link>Chat\Assets\Chat\errorshowcase_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\toolscall_xaml.txt">
+		  <Link>Chat\Assets\Chat\toolscall_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\agentactivity_xaml.txt">
+		  <Link>Chat\Assets\Chat\agentactivity_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\skillsconnectors_xaml.txt">
+		  <Link>Chat\Assets\Chat\skillsconnectors_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\reasoning_xaml.txt">
+		  <Link>Chat\Assets\Chat\reasoning_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\mathdiagrams_xaml.txt">
+		  <Link>Chat\Assets\Chat\mathdiagrams_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_agentactivity_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_agentactivity_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_agenttrace_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_agenttrace_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_approvalcard_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_approvalcard_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_citationviewer_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_citationviewer_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_conversationmanager_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_conversationmanager_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_modelselector_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_modelselector_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_generativeui_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_generativeui_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_promptinput_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_promptinput_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_agentselector_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_agentselector_xaml.txt</Link>
+	  </Content>
+	  <Content Include="..\Chat\Assets\Chat\primitives_toolscall_xaml.txt">
+		  <Link>Chat\Assets\Chat\primitives_toolscall_xaml.txt</Link>
+	  </Content>
+  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.WinUI.UI.Controls.Markdown" Version="7.1.2" />
+	</ItemGroup>
+  <ItemGroup>
+	<Compile Include="..\Chat\ViewModel\ContextModelsViewModel.cs"><Link>Chat\ViewModel\ContextModelsViewModel.cs</Link></Compile>
+	<Compile Include="..\Chat\ViewModel\PrimitivesViewModel.cs"><Link>Chat\ViewModel\PrimitivesViewModel.cs</Link></Compile>
+	<Compile Include="..\Chat\ViewModel\PropertiesViewModel.cs"><Link>Chat\ViewModel\PropertiesViewModel.cs</Link></Compile>
+	<Compile Include="..\Chat\ViewModel\VoiceSpeechViewModel.cs"><Link>Chat\ViewModel\VoiceSpeechViewModel.cs</Link></Compile>
+	<Compile Include="..\Chat\Views\ContextModelsView.xaml.cs"><Link>Chat\Views\ContextModelsView.xaml.cs</Link><DependentUpon>..\Chat\Views\ContextModelsView.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\PropertiesView.xaml.cs"><Link>Chat\Views\PropertiesView.xaml.cs</Link><DependentUpon>..\Chat\Views\PropertiesView.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\VoiceSpeechView.xaml.cs"><Link>Chat\Views\VoiceSpeechView.xaml.cs</Link><DependentUpon>..\Chat\Views\VoiceSpeechView.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\AgentActivityPage.xaml.cs"><Link>Chat\Views\Primitives\AgentActivityPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\AgentActivityPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\AgentPlanDockPage.xaml.cs"><Link>Chat\Views\Primitives\AgentPlanDockPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\AgentPlanDockPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\AgentSelectorPage.xaml.cs"><Link>Chat\Views\Primitives\AgentSelectorPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\AgentSelectorPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\AgentTracePage.xaml.cs"><Link>Chat\Views\Primitives\AgentTracePage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\AgentTracePage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\ApprovalCardPage.xaml.cs"><Link>Chat\Views\Primitives\ApprovalCardPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\ApprovalCardPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\CitationViewerPage.xaml.cs"><Link>Chat\Views\Primitives\CitationViewerPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\CitationViewerPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\ContextUsagePage.xaml.cs"><Link>Chat\Views\Primitives\ContextUsagePage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\ContextUsagePage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\ConversationManagerPage.xaml.cs"><Link>Chat\Views\Primitives\ConversationManagerPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\ConversationManagerPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\GenerativeUIPage.xaml.cs"><Link>Chat\Views\Primitives\GenerativeUIPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\GenerativeUIPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\ModelSelectorPage.xaml.cs"><Link>Chat\Views\Primitives\ModelSelectorPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\ModelSelectorPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\PromptInputPage.xaml.cs"><Link>Chat\Views\Primitives\PromptInputPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\PromptInputPage.xaml</DependentUpon></Compile>
+	<Compile Include="..\Chat\Views\Primitives\ToolsCallPage.xaml.cs"><Link>Chat\Views\Primitives\ToolsCallPage.xaml.cs</Link><DependentUpon>..\Chat\Views\Primitives\ToolsCallPage.xaml</DependentUpon></Compile>
+  </ItemGroup>
+  <ItemGroup>
+	<Page Include="..\Chat\Views\ContextModelsView.xaml"><Link>Chat\Views\ContextModelsView.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\PropertiesView.xaml"><Link>Chat\Views\PropertiesView.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\VoiceSpeechView.xaml"><Link>Chat\Views\VoiceSpeechView.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\AgentActivityPage.xaml"><Link>Chat\Views\Primitives\AgentActivityPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\AgentPlanDockPage.xaml"><Link>Chat\Views\Primitives\AgentPlanDockPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\AgentSelectorPage.xaml"><Link>Chat\Views\Primitives\AgentSelectorPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\AgentTracePage.xaml"><Link>Chat\Views\Primitives\AgentTracePage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\ApprovalCardPage.xaml"><Link>Chat\Views\Primitives\ApprovalCardPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\CitationViewerPage.xaml"><Link>Chat\Views\Primitives\CitationViewerPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\ContextUsagePage.xaml"><Link>Chat\Views\Primitives\ContextUsagePage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\ConversationManagerPage.xaml"><Link>Chat\Views\Primitives\ConversationManagerPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\GenerativeUIPage.xaml"><Link>Chat\Views\Primitives\GenerativeUIPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\ModelSelectorPage.xaml"><Link>Chat\Views\Primitives\ModelSelectorPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+	<Page Include="..\Chat\Views\Primitives\PromptInputPage.xaml"><Link>Chat\Views\Primitives\PromptInputPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+    <Page Include="..\Chat\Views\Primitives\ToolsCallPage.xaml"><Link>Chat\Views\Primitives\ToolsCallPage.xaml</Link><SubType>Designer</SubType><Generator>MSBuild:Compile</Generator></Page>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.ChatDemos.WinUI.Views.PromptInputPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.ChatDemos.WinUI"
+    xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat"
+    Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Syncfusion.Chat.WinUI/Themes/ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="LogEntryTemplate" x:DataType="local:SampleLogEntry">
+                <TextBlock Text="{x:Bind Display}" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+            </DataTemplate>
+            <Style x:Key="OptionStyle" TargetType="CheckBox">
+                <Setter Property="MinHeight" Value="32"/>
+                <Setter Property="Padding" Value="10,0,0,0"/>
+                <Setter Property="UseSystemFocusVisuals" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CheckBox">
+                            <Grid x:Name="RootGrid" Background="Transparent" MinHeight="{TemplateBinding MinHeight}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="Box" Width="20" Height="20" CornerRadius="6" BorderThickness="1.5"
+                                        VerticalAlignment="Center"
+                                        BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}"
+                                        Background="{ThemeResource ControlAltFillColorSecondaryBrush}">
+                                    <FontIcon x:Name="Glyph" Glyph="&#xE73E;" FontSize="12" Opacity="0"
+                                              Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                </Border>
+                                <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  Padding="{TemplateBinding Padding}"
+                                                  VerticalAlignment="Center"
+                                                  AutomationProperties.AccessibilityView="Raw"/>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CombinedStates">
+                                        <VisualState x:Name="UncheckedNormal"/>
+                                        <VisualState x:Name="UncheckedPointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                                <Setter Target="Box.Background" Value="{ThemeResource ControlAltFillColorTertiaryBrush}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="UncheckedPressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource ControlAltFillColorQuarternaryBrush}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="UncheckedDisabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Opacity" Value="0.5"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedNormal">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedPointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorSecondaryBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorSecondaryBrush}"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedPressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorTertiaryBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorTertiaryBrush}"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedDisabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                                <Setter Target="RootGrid.Opacity" Value="0.5"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminateNormal">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Glyph.Glyph" Value="&#xE108;"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminatePointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorSecondaryBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorSecondaryBrush}"/>
+                                                <Setter Target="Glyph.Glyph" Value="&#xE108;"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminatePressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorTertiaryBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorTertiaryBrush}"/>
+                                                <Setter Target="Glyph.Glyph" Value="&#xE108;"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminateDisabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Glyph.Glyph" Value="&#xE108;"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                                <Setter Target="RootGrid.Opacity" Value="0.5"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="HintStyle" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Page.DataContext>
+        <local:PrimitivesViewModel/>
+    </Page.DataContext>
+
+    <ScrollViewer>
+        <StackPanel IsTabStop="True">
+            <common:DemoLayout
+                HeaderText="PromptInputView is a composer with a send and stop button, attachments, and a voice mode button. It works on its own, without the chat control."
+                XamlSource="{common:ConditionalXAML Individual=Syncfusion.ChatDemos.WinUI/Assets/Chat/primitives_promptinput_xaml.txt,
+                           Common=Chat/Assets/Chat/primitives_promptinput_xaml.txt}">
+                <common:DemoLayout.Example>
+                    <Grid RowSpacing="12" MaxWidth="1100" Height="420" Background="Transparent">
+
+                            <StackPanel Spacing="12" VerticalAlignment="Top">
+                               
+                                <syncfusion:PromptInputView x:Name="promptInput" Width="800" Margin="0,130,0,0"
+                                                            MinHeight="96" HorizontalAlignment="Center"
+                                                            PlaceholderText="Ask anything..."
+                                                            IsBusy="{Binding PromptBusy}"
+                                                            ShowAttachButton="True"
+                                                            ShowVoiceModeButton="True"                                                      
+                                                            PromptSubmitted="PromptInput_PromptSubmitted"
+                                                            StopRequested="PromptInput_StopRequested"
+                                                            AttachRequested="PromptInput_AttachRequested"/>
+                               
+                            </StackPanel>
+                            <StackPanel Visibility="Collapsed" Margin="100,0,0,0" Grid.Column="1" Spacing="2">
+                                <TextBlock Text="Options" Style="{ThemeResource BodyStrongTextBlockStyle}"/>
+                                <CheckBox Content="Attach button" IsChecked="{Binding ShowAttachButton, ElementName=promptInput, Mode=TwoWay}" Style="{StaticResource OptionStyle}"/>
+                                <CheckBox Content="Voice mode button" IsChecked="{Binding ShowVoiceModeButton, ElementName=promptInput, Mode=TwoWay}" Style="{StaticResource OptionStyle}"/>
+                                <CheckBox Content="Busy (shows Stop)" IsChecked="{Binding IsBusy, ElementName=promptInput, Mode=TwoWay}" Style="{StaticResource OptionStyle}"/>
+                            </StackPanel>
+                
+                    </Grid>
+                </common:DemoLayout.Example>
+            </common:DemoLayout>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

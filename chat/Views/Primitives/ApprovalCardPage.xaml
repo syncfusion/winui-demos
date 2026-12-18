@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.ChatDemos.WinUI.Views.ApprovalCardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.ChatDemos.WinUI"
+    xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat"
+    Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Syncfusion.Chat.WinUI/Themes/ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="LogEntryTemplate" x:DataType="local:SampleLogEntry">
+                <TextBlock Text="{x:Bind Display}" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Page.DataContext>
+        <local:PrimitivesViewModel/>
+    </Page.DataContext>
+
+    <ScrollViewer>
+        <StackPanel IsTabStop="True">
+            <common:DemoLayout
+                HeaderText="ApprovalCard is a card that asks the user to approve an action. The control only asks. The host runs the action when it is approved."
+                XamlSource="{common:ConditionalXAML Individual=Syncfusion.ChatDemos.WinUI/Assets/Chat/primitives_approvalcard_xaml.txt,
+                           Common=Chat/Assets/Chat/primitives_approvalcard_xaml.txt}">
+                <common:DemoLayout.Example>
+                    <Grid RowSpacing="12" MaxWidth="1100" Height="560" Background="Transparent">
+                        <ScrollViewer VerticalAlignment="Center">
+                            <StackPanel Spacing="10" Width="560" HorizontalAlignment="Center">
+                                <ComboBox Header="Risk" SelectedIndex="2" HorizontalAlignment="Stretch" SelectionChanged="ApprovalRisk_SelectionChanged">
+                                    <ComboBoxItem Content="Low: reads data" Tag="Low"/>
+                                    <ComboBoxItem Content="Medium: changes data" Tag="Medium"/>
+                                    <ComboBoxItem Content="High: deletes data" Tag="High"/>
+                                </ComboBox>
+                                <syncfusion:ApprovalCard x:Name="approval"
+                                                         Title="Delete old invoices"
+                                                         Source="File tools"
+                                                         Description="Permanently removes the invoice files listed below."
+                                                         Warning="This cannot be undone."
+                                                         Reason="The files are older than seven years."
+                                                         Risk="High"
+                                                         AffectedItems="{Binding AffectedItems}"
+                                                         ApproveText="Delete"
+                                                         RejectText="Keep"
+                                                         IsEditable="True"
+                                                         Approved="Approval_Approved"
+                                                         Rejected="Approval_Rejected"
+                                                         EditRequested="Approval_EditRequested"/>
+                                <TextBlock x:Name="approvalResult" Text="Select Approve, Edit or Reject." FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </common:DemoLayout.Example>
+            </common:DemoLayout>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

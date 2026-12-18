@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.ChatDemos.WinUI.Views.AgentActivityPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.ChatDemos.WinUI"
+    xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat"
+    Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Syncfusion.Chat.WinUI/Themes/ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="LogEntryTemplate" x:DataType="local:SampleLogEntry">
+                <TextBlock Text="{x:Bind Display}" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+            </DataTemplate>
+            <Style x:Key="OptionStyle" TargetType="CheckBox">
+                <Setter Property="MinHeight" Value="32"/>
+                <Setter Property="Padding" Value="10,0,0,0"/>
+                <Setter Property="UseSystemFocusVisuals" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CheckBox">
+                            <Grid x:Name="RootGrid" Background="Transparent" MinHeight="{TemplateBinding MinHeight}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="Box" Width="20" Height="20" CornerRadius="6" BorderThickness="1.5"
+                                        VerticalAlignment="Center"
+                                        BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}"
+                                        Background="{ThemeResource ControlAltFillColorSecondaryBrush}">
+                                    <FontIcon x:Name="Glyph" Glyph="&#xE73E;" FontSize="12" Opacity="0"
+                                              Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                </Border>
+                                <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  Padding="{TemplateBinding Padding}"
+                                                  VerticalAlignment="Center"
+                                                  AutomationProperties.AccessibilityView="Raw"/>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CombinedStates">
+                                        <VisualState x:Name="UncheckedNormal"/>
+                                        <VisualState x:Name="UncheckedPointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                                <Setter Target="Box.Background" Value="{ThemeResource ControlAltFillColorTertiaryBrush}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="UncheckedPressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource ControlAltFillColorQuarternaryBrush}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="UncheckedDisabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="RootGrid.Opacity" Value="0.5"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedNormal">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedPointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorSecondaryBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorSecondaryBrush}"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedPressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorTertiaryBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorTertiaryBrush}"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="CheckedDisabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                                <Setter Target="RootGrid.Opacity" Value="0.5"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminateNormal">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Glyph.Glyph" Value="&#xE108;"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminatePointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorSecondaryBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorSecondaryBrush}"/>
+                                                <Setter Target="Glyph.Glyph" Value="&#xE108;"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminatePressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorTertiaryBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorTertiaryBrush}"/>
+                                                <Setter Target="Glyph.Glyph" Value="&#xE108;"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="IndeterminateDisabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Box.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Box.BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                                <Setter Target="Glyph.Glyph" Value="&#xE108;"/>
+                                                <Setter Target="Glyph.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                                <Setter Target="Glyph.Opacity" Value="1"/>
+                                                <Setter Target="RootGrid.Opacity" Value="0.5"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="HintStyle" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Page.DataContext>
+        <local:PrimitivesViewModel/>
+    </Page.DataContext>
+
+    <ScrollViewer>
+        <StackPanel IsTabStop="True">
+            <common:DemoLayout
+                HeaderText="AgentActivityView shows what an agent did while it answered: a status line, its reasoning, the plan and the tool calls. Set Message to a response and it follows every change. The response is created here, so the control sits on its own, outside a chat."
+                XamlSource="{common:ConditionalXAML Individual=Syncfusion.ChatDemos.WinUI/Assets/Chat/primitives_agentactivity_xaml.txt,
+                           Common=Chat/Assets/Chat/primitives_agentactivity_xaml.txt}">
+                <common:DemoLayout.Example>
+                    <Grid RowSpacing="12" MaxWidth="1100" Height="680" Background="Transparent">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="300"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer>
+                                <StackPanel Spacing="10" Padding="0,0,8,0">
+                                    <TextBlock Text="{Binding ActivityMessage.StatusText}" FontFamily="Consolas" FontSize="12" MinHeight="18"/>
+                                    <syncfusion:AgentActivityView x:Name="activityView"
+                                                                  Message="{Binding ActivityMessage}"
+                                                                  DisplayMode="Show"
+                                                                  ShowPlan="{Binding IsChecked, ElementName=optShowPlan}"
+                                                                  IsToolsCallVisible="{Binding IsChecked, ElementName=optShowTools}"/>
+                                    <TextBlock Text="{Binding ActivityMessage.Text}" TextWrapping="Wrap"/>
+                                    <TextBlock Style="{StaticResource HintStyle}"
+                                               Text="The plan card, the Allow, Edit and Deny buttons of a tool call and the reasoning block work here. In a chat, the plan sits above the composer: that is the AgentPlanDock."/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <ScrollViewer Grid.Column="1">
+                                <StackPanel Spacing="8" Padding="0,0,4,0">
+                                    <TextBlock Text="Runs" Style="{ThemeResource BodyStrongTextBlockStyle}"/>
+                                    <Button Content="Research with steps" Click="ActivityResearch_Click" HorizontalAlignment="Stretch"/>
+                                    <Button Content="Tool that needs approval" Click="ActivityApproval_Click" HorizontalAlignment="Stretch"/>
+                                    <Button Content="A step fails" Click="ActivityFailure_Click" HorizontalAlignment="Stretch"/>
+                                    <Button Content="Stop" Click="ActivityStop_Click" HorizontalAlignment="Stretch"/>
+                                    <Button Content="Clear" Click="ActivityClear_Click" HorizontalAlignment="Stretch"/>
+                                    <ComboBox Header="Display mode" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="ActivityMode_SelectionChanged">
+                                        <ComboBoxItem Content="Show: everything, can expand" Tag="Show"/>
+                                        <ComboBoxItem Content="Summary: headers only" Tag="Summary"/>
+                                        <ComboBoxItem Content="Hide: nothing" Tag="Hide"/>
+                                    </ComboBox>
+                                    <CheckBox x:Name="optShowPlan" Content="Show the plan in the response" IsChecked="True" Style="{StaticResource OptionStyle}"/>
+                                    <CheckBox x:Name="optShowTools" Content="Show tool calls" IsChecked="True" Style="{StaticResource OptionStyle}"/>
+                                    <TextBlock Style="{StaticResource HintStyle}"
+                                               Text="A tool call that waits for approval stays visible in every mode, so the user can answer it."/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Grid>
+                    </Grid>
+                </common:DemoLayout.Example>
+            </common:DemoLayout>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

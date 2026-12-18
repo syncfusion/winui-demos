@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.DockingManagerDemos.WinUI.Views.DockingManager.DockHints_Restriction"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.DockingManagerDemos.WinUI.Views.DockingManager"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Docking"
+     xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    mc:Ignorable="d">
+
+    <common:DemoLayout HeaderText="This sample showcases how to restrict the specific DockAbility of child window when it is moved to the client area in the DockingManager" 
+                   XamlSource="{common:ConditionalXAML Individual=Syncfusion.DockingManagerDemos.WinUI/Assets/DockingManager/DockHintsRestriction_xaml.txt,
+       Common=DockingManager/Assets/DockingManager/DockHintsRestriction_xaml.txt}">
+        <Grid>
+            <syncfusion:SfDockingManager Height="560"
+      x:Name="dockingManager"
+      Grid.Row="1"
+      Margin="4">
+                <!-- Left -->
+                <syncfusion:DockPane
+         x:Name="toolBox"
+         Header="Toolbox"
+         DockDirection="Left"
+         DockAbility="Left">
+                    <TextBlock  HorizontalAlignment="Center" VerticalAlignment="Center">
+            Left Dock.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+                <!-- Right -->
+                <syncfusion:DockPane
+         x:Name="serverExplorer"
+         Header="Server Explorer"
+         DockDirection="Bottom"
+         TargetNameInDockedState="toolBox"
+         DockAbility="Right">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+             Right Dock.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+                <!-- All -->
+                <syncfusion:DockPane
+         x:Name="bottomWindow"
+         Header="Output"
+         DockDirection="Bottom"
+         DockState="Tabbed"
+         DockAbility="All">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+             All Docking.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+                <!-- Document -->
+                <syncfusion:DockPane
+         x:Name="tabbedWindow"
+         Header="Error List"
+         DockDirection="Right"
+         DockAbility="Tabbed" TargetNameInTabbedState="bottomWindow" DockState="Tabbed">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+             Tabbed Dock.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+                <!-- Top -->
+                <syncfusion:DockPane
+         x:Name="solutionExplorer"
+         Header="Solution Explorer"
+         DockDirection="Right"
+         DockAbility="Top">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+             Top Dock.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+                <!-- None -->
+                <syncfusion:DockPane
+         x:Name="teamExplorer"
+         Header="Team Explorer"
+         DockDirection="Bottom"
+         TargetNameInDockedState="solutionExplorer"
+         DockAbility="None">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+             No Docking.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+                <!-- All -->
+                <syncfusion:DockPane
+         x:Name="integration"
+         Header="Mainwindow.cs"
+         DockState="Document"
+         DockAbility="Top">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+             Top Dock.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+                <!-- Tabbed -->
+                <syncfusion:DockPane
+         x:Name="features"
+         Header="Mainwindow.xaml.cs"
+         DockState="Document"
+         DockAbility="Document">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+             Document Dock.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+                <!-- Document -->
+                <syncfusion:DockPane
+         x:Name="startPage"
+         Header="Start Page"
+         DockState="Document"
+         DockAbility="All">
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
+            All Docking.
+                    </TextBlock>
+                </syncfusion:DockPane>
+
+            </syncfusion:SfDockingManager>
+        </Grid>
+    </common:DemoLayout>
+</Page>

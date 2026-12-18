@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.DockingManagerDemos.WinUI.Views.DockingManager.State_Persistence"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.DockingManagerDemos.WinUI.Views.DockingManager"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+         xmlns:syncfusion="using:Syncfusion.UI.Xaml.Docking"
+ xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    mc:Ignorable="d">
+
+    <common:DemoLayout HeaderText="This sample showcases how to save and restore DockingManager layout state."
+                    XamlSource="{common:ConditionalXAML Individual=Syncfusion.DockingManagerDemos.WinUI/Assets/DockingManager/StatePersistence_xaml.txt,
+        Common=DockingManager/Assets/DockingManager/StatePersistence_xaml.txt}">
+        <common:DemoLayout.Example>
+            <Grid>
+                <syncfusion:SfDockingManager Height="560"
+x:Name="dockingManager"
+Grid.Row="1"
+Margin="4">
+                <syncfusion:DockPane
+   x:Name="toolBox"
+   Header="Toolbox"
+   DockDirection="Left"
+   />
+                <syncfusion:DockPane
+   x:Name="Features"
+   Header="Features"
+   DockState="Document"
+   />
+
+
+                <syncfusion:DockPane
+   x:Name="bottomWindow"
+   Header="Output"
+   DockDirection="Bottom"
+   />
+
+                <syncfusion:DockPane
+   x:Name="solutionExplorer"
+   Header="Solution Explorer"
+   DockDirection="Right"
+   />
+
+                <syncfusion:DockPane
+x:Name="Diagnostic"
+Header="Diagnostic Tools"
+DockDirection="Right"
+DockState="Tabbed"
+TargetNameInTabbedState="solutionExplorer"
+/>
+
+
+                <syncfusion:DockPane
+   x:Name="teamExplorer"
+   Header="Team Explorer"
+   DockState="Document"
+  />
+            </syncfusion:SfDockingManager>
+        </Grid>
+        </common:DemoLayout.Example>
+        <common:DemoLayout.Options>
+            <StackPanel Orientation="Vertical">
+                <Button Content="Save Layout" Click="Button_Click" Margin="0,5"/>
+                <Button Content="Load Layout" Click="Button_Click_1"/>
+            </StackPanel>
+        </common:DemoLayout.Options>
+    </common:DemoLayout>
+</Page>

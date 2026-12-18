@@ -1,0 +1,64 @@
+﻿ <syncfusion:SfDockingManager Height="560"
+                x:Name="dockingManager"
+                Grid.Row="1"
+                Margin="4">
+                <syncfusion:SfDockingManager.DocumentGroups>
+                    <syncfusion:DocumentSplitContainer Orientation="Horizontal">
+                        <syncfusion:DocumentTabGroup>
+                            <syncfusion:DockPane
+                            x:Name="toolBox"
+                            Header="Toolbox"
+                            DockState="Document"
+                            />
+                            <syncfusion:DockPane
+                                x:Name="liveVisualTree"
+                                Header="LiveVisualTree"
+                                DockState="Document"
+                                />
+
+                            <syncfusion:DockPane
+                            x:Name="serverExplorer"
+                            Header="Server Explorer"
+                            DockState="Document"
+                            />
+                        </syncfusion:DocumentTabGroup>
+                        <syncfusion:DocumentSplitContainer Orientation="Vertical">
+                            <syncfusion:DocumentTabGroup>
+                                <syncfusion:DockPane
+                                    x:Name="MainWindow"
+                                    Header="MainWindow" DockState="Document"/>
+                                <syncfusion:DockPane
+                                    x:Name="solutionExplorer"
+                                    Header="Solution Explorer"
+                                    DockState="Document"
+                                    />
+                            </syncfusion:DocumentTabGroup>
+                            <syncfusion:DocumentTabGroup>
+                                <syncfusion:DockPane
+                                    x:Name="Diagnostic"
+                                    Header="Diagnostic Tools"
+                                    DockState="Document"
+                                    />
+                                <syncfusion:DockPane
+                                x:Name="teamExplorer"
+                                Header="Team Explorer"
+                                DockState="Document"
+                                />
+                            </syncfusion:DocumentTabGroup>
+                        </syncfusion:DocumentSplitContainer>
+                    </syncfusion:DocumentSplitContainer>
+                </syncfusion:SfDockingManager.DocumentGroups>
+    
+                <syncfusion:DockPane
+                    x:Name="bottomWindow"
+                    Header="Output"
+                    DockDirection="Bottom"
+                    DockState="Tabbed"
+                    />
+
+                <syncfusion:DockPane
+                    x:Name="tabbedWindow"
+                    Header="Error List"
+                    DockDirection="Right"
+                    TargetNameInTabbedState="bottomWindow" DockState="Tabbed"/>
+            </syncfusion:SfDockingManager>

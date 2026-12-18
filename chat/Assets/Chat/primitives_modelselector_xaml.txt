@@ -1,0 +1,7 @@
+<!-- ModelSelector: a button that opens a list of models. It shows only with two or more models.
+     A model can be unavailable with a reason. -->
+<syncfusion:ModelSelector Models="{Binding Models}"
+                          SelectedModel="{Binding SelectorModel, Mode=TwoWay}"
+                          Header="Model"
+                          ModelChanging="ModelSelector_ModelChanging"
+                          ModelChanged="ModelSelector_ModelChanged"/>

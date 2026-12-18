@@ -1,0 +1,106 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="..\DockingManager\SamplesConfiguration.cs">
+		<Link>DockingManager\SamplesConfiguration.cs</Link>
+	</Compile>
+    <Compile Include="..\DockingManager\ViewModel\GettingStartedViewModel.cs">
+		<Link>DockingManager\ViewModel\GettingStartedViewModel.cs</Link>
+	</Compile>
+	<Compile Include="..\DockingManager\Views\DockingManager\GettingStartedView.xaml.cs">
+	  <Link>DockingManager\Views\DockingManager\GettingStartedView.xaml.cs</Link>
+	  <DependentUpon>..\DockingManager\Views\DockingManager\GettingStartedView.xaml</DependentUpon>
+	</Compile>
+	<Compile Include="..\DockingManager\Views\DockingManager\DockHints Restriction.xaml.cs">
+	  <Link>DockingManager\Views\DockingManager\DockHints Restriction.xaml.cs</Link>
+	  <DependentUpon>..\DockingManager\Views\DockingManager\DockHints Restriction.xaml</DependentUpon>
+	</Compile>
+	<Compile Include="..\DockingManager\Views\DockingManager\AutoHidden Windows.xaml.cs">
+	  <Link>DockingManager\Views\DockingManager\AutoHidden Windows.xaml.cs</Link>
+	  <DependentUpon>..\DockingManager\Views\DockingManager\AutoHidden Windows.xaml</DependentUpon>
+	</Compile>
+<Compile Include="..\DockingManager\Views\DockingManager\Document Interface.xaml.cs">
+	  <Link>DockingManager\Views\DockingManager\Document Interface.xaml.cs</Link>
+	  <DependentUpon>..\DockingManager\Views\DockingManager\Document Interface.xaml</DependentUpon>
+	</Compile>
+
+<Compile Include="..\DockingManager\Views\DockingManager\Localization.xaml.cs">
+	  <Link>DockingManager\Views\DockingManager\Localization.xaml.cs</Link>
+	  <DependentUpon>..\DockingManager\Views\DockingManager\Localization.xaml</DependentUpon>
+	</Compile>
+
+<Compile Include="..\DockingManager\Views\DockingManager\State Persistence.xaml.cs">
+	  <Link>DockingManager\Views\DockingManager\State Persistence.xaml.cs</Link>
+	  <DependentUpon>..\DockingManager\Views\DockingManager\State Persistence.xaml</DependentUpon>
+	</Compile>
+<Compile Include="..\DockingManager\Views\DockingManager\Tabbed Windows.xaml.cs">
+	  <Link>DockingManager\Views\DockingManager\Tabbed Windows.xaml.cs</Link>
+	  <DependentUpon>..\DockingManager\Views\DockingManager\Tabbed Windows.xaml</DependentUpon>
+	</Compile>
+
+
+
+  </ItemGroup>
+
+  <ItemGroup>
+	  <Page Include="..\DockingManager\Views\DockingManager\GettingStartedView.xaml">
+		  <Link>DockingManager\Views\DockingManager\GettingStartedView.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+ <Page Include="..\DockingManager\Views\DockingManager\DockHints Restriction.xaml">
+		  <Link>DockingManager\Views\DockingManager\DockHints Restriction.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+<Page Include="..\DockingManager\Views\DockingManager\AutoHidden Windows.xaml">
+		  <Link>DockingManager\Views\DockingManager\AutoHidden Windows.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+<Page Include="..\DockingManager\Views\DockingManager\Document Interface.xaml">
+		  <Link>DockingManager\Views\DockingManager\Document Interface.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+<Page Include="..\DockingManager\Views\DockingManager\Localization.xaml">
+		  <Link>DockingManager\Views\DockingManager\Localization.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+<Page Include="..\DockingManager\Views\DockingManager\State Persistence.xaml">
+		  <Link>DockingManager\Views\DockingManager\State Persistence.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+<Page Include="..\DockingManager\Views\DockingManager\Tabbed Windows.xaml">
+		  <Link>DockingManager\Views\DockingManager\Tabbed Windows.xaml</Link>
+		  <SubType>Designer</SubType>
+		  <Generator>MSBuild:Compile</Generator>
+	  </Page>
+
+  </ItemGroup>
+
+  <ItemGroup>
+	  <Content Include="..\DockingManager\Assets\DockingManager\GettingStarted_xaml.txt">
+		  <Link>DockingManager\Assets\DockingManager\GettingStarted_xaml.txt</Link>
+	  </Content>
+<Content Include="..\DockingManager\Assets\DockingManager\DockHintsRestriction_xaml.txt">
+		  <Link>DockingManager\Assets\DockingManager\DockHintsRestriction_xaml.txt</Link>
+	  </Content>
+          <Content Include="..\DockingManager\Assets\DockingManager\AutoHiddenWindow_xaml.txt">
+		  <Link>DockingManager\Assets\DockingManager\AutoHiddenWindow_xaml.txt</Link>
+	  </Content>
+<Content Include="..\DockingManager\Assets\DockingManager\DocumentInterface_xaml.txt">
+		  <Link>DockingManager\Assets\DockingManager\DocumentInterface_xaml.txt</Link>
+	  </Content>
+<Content Include="..\DockingManager\Assets\DockingManager\Localization_xaml.txt">
+		  <Link>DockingManager\Assets\DockingManager\Localization_xaml.txt</Link>
+	  </Content>
+<Content Include="..\DockingManager\Assets\DockingManager\StatePersistence_xaml.txt">
+		  <Link>DockingManager\Assets\DockingManager\StatePersistence_xaml.txt</Link>
+	  </Content>
+<Content Include="..\DockingManager\Assets\DockingManager\TabbedWindow_xaml.txt">
+		  <Link>DockingManager\Assets\DockingManager\TabbedWindow_xaml.txt</Link>
+	  </Content>
+  </ItemGroup>
+</Project>

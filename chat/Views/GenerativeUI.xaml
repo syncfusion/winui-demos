@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.ChatDemos.WinUI.Views.GenerativeUI"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.ChatDemos.WinUI"
+    xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat"
+    mc:Ignorable="d"
+    Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="A2UiMessageTemplate">
+                <syncfusion:A2UIContainerView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Page.DataContext>
+        <local:GenerativeUIViewModel />
+    </Page.DataContext>
+
+    <ScrollViewer>
+        <StackPanel IsTabStop="True">
+            <common:DemoLayout
+                HeaderText="This sample shows generative UI in the AIAssistView. Pick a prompt suggestion and the assistant answers with a view built from built-in components. Press its button to submit it: the thread records the submission and the assistant replies."
+                XamlSource="{common:ConditionalXAML Individual=Syncfusion.ChatDemos.WinUI/Assets/Chat/generativeui_xaml.txt,
+                           Common=Chat/Assets/Chat/generativeui_xaml.txt}">
+                <common:DemoLayout.Example>
+                    <StackPanel VerticalAlignment="Center" Background="Transparent">
+                        <syncfusion:SfAIAssistView x:Name="Chat"
+                                                   MaxWidth="800"
+                                                   Height="650"
+                                                   CurrentUser="{Binding CurrentUser}"
+                                                   Messages="{Binding Messages}"
+                                                   PromptSuggestions="{Binding Prompts}"
+                                                   EnableGenerativeUI="True"
+                                                   A2UITemplate="{StaticResource A2UiMessageTemplate}" />
+                    </StackPanel>
+                </common:DemoLayout.Example>
+            </common:DemoLayout>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

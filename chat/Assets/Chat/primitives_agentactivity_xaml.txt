@@ -1,0 +1,3 @@
+<!-- AgentActivityView: what an agent did while it answered: status, reasoning, plan and tool calls.
+     Set Message to a response. A tool call that waits for approval is shown in every display mode. -->
+<syncfusion:AgentActivityView Message="{Binding ActivityMessage}" DisplayMode="Show" ShowPlan="True" IsToolsCallVisible="True"/>

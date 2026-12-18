@@ -1,0 +1,7 @@
+<!-- ApprovalCard: the control only asks. The host runs the action after Approved. -->
+<syncfusion:ApprovalCard Title="Delete old invoices" Source="File tools" Risk="High"
+                         Description="Permanently removes the invoice files listed below."
+                         Warning="This cannot be undone."
+                         AffectedItems="{Binding AffectedItems}"
+                         ApproveText="Delete" RejectText="Keep" IsEditable="True"
+                         Approved="Approval_Approved" Rejected="Approval_Rejected" EditRequested="Approval_EditRequested"/>

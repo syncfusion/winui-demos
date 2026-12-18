@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.DockingManagerDemos.WinUI.Views.DockingManager.Tabbed_Windows"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.DockingManagerDemos.WinUI.Views.DockingManager"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+     xmlns:syncfusion="using:Syncfusion.UI.Xaml.Docking"
+     xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    mc:Ignorable="d">
+
+    <common:DemoLayout HeaderText= "This sample showcases how to organize multiple dock windows in a tabbed interface."
+                    XamlSource="{common:ConditionalXAML Individual=Syncfusion.DockingManagerDemos.WinUI/Assets/DockingManager/TabbedWindow_xaml.txt,
+        Common=DockingManager/Assets/DockingManager/TabbedWindow_xaml.txt}">
+        <Grid>
+        <syncfusion:SfDockingManager Height="560"
+x:Name="dockingManager"
+Grid.Row="1"
+Margin="4">
+            <syncfusion:DockPane
+   x:Name="toolBox"
+   Header="Toolbox"
+   DockDirection="Left"
+   />
+            <syncfusion:DockPane
+x:Name="liveVisualTree"
+Header="LiveVisualTree"
+DockDirection="Left"
+DockState="Tabbed"
+TargetNameInTabbedState="toolBox"
+/>
+
+                <syncfusion:DockPane
+   x:Name="serverExplorer"
+   Header="Server Explorer"
+   DockDirection="Bottom"
+   DockState="Document"
+   />
+
+
+                <syncfusion:DockPane
+   x:Name="bottomWindow"
+   Header="Output"
+   DockDirection="Bottom"
+   DockState="Tabbed"
+   />
+
+
+                <syncfusion:DockPane
+   x:Name="tabbedWindow"
+   Header="Error List"
+   DockDirection="Right"
+    TargetNameInTabbedState="bottomWindow" DockState="Tabbed"/>
+                <syncfusion:DockPane
+x:Name="callStackWindow"
+Header="CallStack"
+DockDirection="Right"
+ TargetNameInTabbedState="bottomWindow" DockState="Tabbed" />
+
+
+                <syncfusion:DockPane
+   x:Name="solutionExplorer"
+   Header="Solution Explorer"
+   DockDirection="Right"
+   />
+
+                <syncfusion:DockPane
+x:Name="Diagnostic"
+Header="Diagnostic Tools"
+DockDirection="Right"
+DockState="Tabbed"
+TargetNameInTabbedState="solutionExplorer"
+/>
+
+
+                <syncfusion:DockPane
+   x:Name="teamExplorer"
+   Header="Team Explorer"
+   DockState="Document"
+  />
+        </syncfusion:SfDockingManager>
+    </Grid>
+    </common:DemoLayout>
+</Page>

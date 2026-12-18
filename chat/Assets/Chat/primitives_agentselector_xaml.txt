@@ -1,0 +1,3 @@
+ <syncfusion:AgentSelector x:Name="agentSelector"
+                            IsSelectorVisible="True"
+                            HorizontalAlignment="Center"/>

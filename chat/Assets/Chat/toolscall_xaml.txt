@@ -1,0 +1,12 @@
+<syncfusion:SfAIAssistView x:Name="chat"
+                           Height="650"
+                           IsComposerBottom="False"
+                           CurrentUser="{Binding CurrentUser}"
+                           Messages="{Binding Chats}"
+                           EnableStopResponding="True"
+                           ToolPermissionMode="Auto"
+                           AllowToolArgumentEditing="True"
+                           AgentActivityDisplayMode="Show"
+                           PromptRequest="Chat_PromptRequest"
+                           ToolExecutionChanged="Chat_ToolExecutionChanged"
+                           StopResponding="Chat_StopResponding" />

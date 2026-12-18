@@ -1,0 +1,54 @@
+﻿<Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal">
+                <Button Content="Save Layout" Click="Button_Click" Margin="5,0"/>
+                <Button Content="Load Layout" Click="Button_Click_1"/>
+            </StackPanel>
+            <syncfusion:SfDockingManager Height="560"
+x:Name="dockingManager"
+Grid.Row="1"
+Margin="4">
+                <syncfusion:DockPane
+   x:Name="toolBox"
+   Header="Toolbox"
+   DockDirection="Left"
+   />
+                <syncfusion:DockPane
+   x:Name="Features"
+   Header="Features"
+   DockState="Document"
+   />
+
+
+                <syncfusion:DockPane
+   x:Name="bottomWindow"
+   Header="Output"
+   DockDirection="Bottom"
+   />
+
+                <syncfusion:DockPane
+   x:Name="solutionExplorer"
+   Header="Solution Explorer"
+   DockDirection="Right"
+   />
+
+                <syncfusion:DockPane
+x:Name="Diagnostic"
+Header="Diagnostic Tools"
+DockDirection="Right"
+DockState="Tabbed"
+TargetNameInTabbedState="solutionExplorer"
+/>
+
+
+                <syncfusion:DockPane
+   x:Name="teamExplorer"
+   Header="Team Explorer"
+   DockState="Document"
+  />
+            </syncfusion:SfDockingManager>
+        </Grid>

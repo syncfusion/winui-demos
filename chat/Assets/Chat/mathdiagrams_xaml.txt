@@ -1,0 +1,12 @@
+<syncfusion:SfAIAssistView x:Name="chat"
+                           Height="650"
+                           IsComposerBottom="False"
+                           CurrentUser="{Binding CurrentUser}"
+                           Messages="{Binding Chats}"
+                           Suggestions="{Binding Suggestion}"
+                           ShowTypingIndicator="{Binding ShowTypingIndicator}"
+                           EnableStopResponding="True"
+                           SuggestionSelected="Chat_SuggestionSelected"
+                           PromptRequest="Chat_PromptRequest"
+                           StopResponding="Chat_StopResponding"
+                           ResponseToolbarItemClicked="Chat_ResponseToolbarItemClicked" />

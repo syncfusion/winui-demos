@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Syncfusion.ChatDemos.WinUI.Views.AgentPlanDockPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Syncfusion.ChatDemos.WinUI"
+    xmlns:common="using:Syncfusion.DemosCommon.WinUI"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.Chat"
+    Background="Transparent">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///Syncfusion.Chat.WinUI/Themes/ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="LogEntryTemplate" x:DataType="local:SampleLogEntry">
+                <TextBlock Text="{x:Bind Display}" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+            </DataTemplate>
+            <Style x:Key="HintStyle" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Page.DataContext>
+        <local:PrimitivesViewModel/>
+    </Page.DataContext>
+
+    <ScrollViewer>
+        <StackPanel IsTabStop="True">
+            <common:DemoLayout
+                HeaderText="AgentPlanDock is the plan card that sits above the composer: the title, how many steps are done, a progress line and the steps. Set Message to the latest response that has steps. It shows nothing while there is no plan."
+                XamlSource="{common:ConditionalXAML Individual=Syncfusion.ChatDemos.WinUI/Assets/Chat/primitives_agentplandock_xaml.txt,
+                           Common=Chat/Assets/Chat/primitives_agentplandock_xaml.txt}">
+                <common:DemoLayout.Example>
+                    <Grid RowSpacing="12" MaxWidth="1100" Height="520" Background="Transparent">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="300"/>
+                            </Grid.ColumnDefinitions>
+                            <ScrollViewer>
+                                <StackPanel Spacing="10" Padding="0,0,8,0">
+                                    <syncfusion:AgentPlanDock x:Name="planDock" Message="{Binding ActivityMessage}" DisplayMode="Show"/>
+                                    <TextBlock Style="{StaticResource HintStyle}"
+                                               Text="Start a run and the plan fills in step by step."/>
+                                </StackPanel>
+                            </ScrollViewer>
+                            <StackPanel Grid.Column="1" Spacing="8">
+                                <TextBlock Text="Runs" Style="{ThemeResource BodyStrongTextBlockStyle}"/>
+                                <Button Content="Research with steps" Click="ActivityResearch_Click" HorizontalAlignment="Stretch"/>
+                                <Button Content="A step fails" Click="ActivityFailure_Click" HorizontalAlignment="Stretch"/>
+                                <Button Content="Stop" Click="ActivityStop_Click" HorizontalAlignment="Stretch"/>
+                                <Button Content="Clear" Click="ActivityClear_Click" HorizontalAlignment="Stretch"/>
+                                <ComboBox Header="Display mode" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="PlanMode_SelectionChanged">
+                                    <ComboBoxItem Content="Show: steps listed" Tag="Show"/>
+                                    <ComboBoxItem Content="Summary: no steps" Tag="Summary"/>
+                                    <ComboBoxItem Content="Hide: no plan" Tag="Hide"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </common:DemoLayout.Example>
+            </common:DemoLayout>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

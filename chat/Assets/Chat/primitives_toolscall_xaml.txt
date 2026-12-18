@@ -1,0 +1,4 @@
+ <syncfusion:ToolsCallView x:Name="toolsView"
+                        ToolCalls="{x:Bind ToolCalls}"
+                        AllowToolArgumentEditing="True"
+                        ToolApprovalResolved="ToolsView_ToolApprovalResolved"/>

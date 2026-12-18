@@ -1,0 +1,2 @@
+<!-- GenerativeUI: draws a form from JSON. It never runs an action; list the actions you wire in AllowedActions. -->
+<syncfusion:GenerativeUI x:Name="generated" Title="Login" Action="Generated_Action"/>

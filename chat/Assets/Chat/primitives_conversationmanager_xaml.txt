@@ -1,0 +1,9 @@
+<!-- ConversationManager: pinned, recent and archived conversations with rename, pin, archive and delete.
+     Each change raises an event that the host handles. -->
+<syncfusion:ConversationManager Conversations="{Binding Conversations}"
+                                SelectedConversation="{Binding SelectedConversation, Mode=TwoWay}"
+                                Header="Assistant"
+                                ConversationChanged="Conversations_ConversationChanged"
+                                ConversationUpdated="Conversations_ConversationUpdated"
+                                ConversationDeleted="Conversations_ConversationDeleted"
+                                NewConversationRequested="Conversations_NewConversationRequested"/>

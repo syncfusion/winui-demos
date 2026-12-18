@@ -1,0 +1,58 @@
+﻿ <syncfusion:SfDockingManager Height="520"
+x:Name="dockingManager"
+Grid.Row="1"
+Margin="4">
+            <syncfusion:DockPane
+   x:Name="toolBox"
+   Header="Toolbox"
+   DockDirection="Left"
+   />
+            <syncfusion:DockPane
+x:Name="liveVisualTree"
+Header="LiveVisualTree"
+DockDirection="Left"
+DockState="Tabbed"
+TargetNameInTabbedState="toolBox"
+/>
+
+            <syncfusion:DockPane
+   x:Name="serverExplorer"
+   Header="Server Explorer"
+   DockDirection="Bottom"
+   DockState="Document"
+   >
+            </syncfusion:DockPane>
+
+            <syncfusion:DockPane
+   x:Name="bottomWindow"
+   Header="Output"
+   DockDirection="Bottom"
+   DockState="Tabbed"
+   >
+            </syncfusion:DockPane>
+
+            <syncfusion:DockPane
+   x:Name="tabbedWindow"
+   Header="Error List"
+   DockDirection="Right"
+    TargetNameInTabbedState="bottomWindow" DockState="Tabbed"/>
+            <syncfusion:DockPane
+x:Name="callStackWindow"
+Header="CallStack"
+DockDirection="Right"
+ TargetNameInTabbedState="bottomWindow" DockState="Tabbed">
+            </syncfusion:DockPane>
+
+            <syncfusion:DockPane
+   x:Name="solutionExplorer"
+   Header="Solution Explorer"
+   DockDirection="Right"
+   >
+            </syncfusion:DockPane>
+
+            <syncfusion:DockPane
+   x:Name="teamExplorer"
+   Header="Team Explorer"
+   DockState="Document"
+  />
+        </syncfusion:SfDockingManager>

@@ -1,0 +1,2 @@
+<!-- CitationViewer: lists the http(s) links of a text, or the Sources you give it. Sources win over Text. -->
+<syncfusion:CitationViewer Text="{Binding CitationMarkdown}"/>
